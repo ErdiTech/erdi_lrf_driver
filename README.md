@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ErdiTech/erdi_lrf_driver/actions/workflows/ci.yml/badge.svg)](https://github.com/ErdiTech/erdi_lrf_driver/actions/workflows/ci.yml)
 
-ROS 2 driver for [ERDI](https://erdilrf.com) UART laser rangefinder modules
+ROS 2 driver for [ERDI](https://erdilrf.com?utm_source=github&utm_medium=readme&utm_campaign=erdi_lrf_driver&utm_content=erdi-lrf-driver) UART laser rangefinder modules
 (905 nm, hundreds of metres to kilometre-class range). It publishes the
 distance sensor reading as `sensor_msgs/msg/Range`, so the module can feed
 `nav2`, `robot_localization`, PX4/ArduPilot companion bridges, or your own
@@ -41,7 +41,7 @@ Add yourself to the serial group first: `sudo usermod -aG dialout $USER`.
 | Name | Default | Description |
 |---|---|---|
 | `port` | `/dev/ttyUSB0` | Serial device. |
-| `model` | `LRF3000A1` | Module model, e.g. `LR1200E2`, `LRF3000A1`, `SPD1200N2`, `LRF100H`, `LRF1500H`, `LRF22VB`. See the model table at [erdilrf.com/models](https://erdilrf.com/models/). |
+| `model` | `LRF3000A1` | Module model, e.g. `LR1200E2`, `LRF3000A1`, `SPD1200N2`, `LRF100H`, `LRF1500H`, `LRF22VB`. See the model table at [erdilrf.com/models](https://erdilrf.com/models/?utm_source=github&utm_medium=readme&utm_campaign=erdi_lrf_driver&utm_content=parameters). |
 | `baud` | `0` | `0` = the model's documented default. `SPD1200D03` has no safe default: set it explicitly. |
 | `frame_id` | `erdi_lrf_link` | TF frame of the message header. |
 | `rate` | `10.0` | Polling rate in Hz. |
@@ -55,7 +55,7 @@ Add yourself to the serial group first: `sudo usermod -aG dialout $USER`.
 ## Beam divergence (`field_of_view`)
 
 Parsed from each model's published specification table at
-[erdilrf.com/models](https://erdilrf.com/models/) (checked 2026-11-06); the datasheet
+[erdilrf.com/models](https://erdilrf.com/models/?utm_source=github&utm_medium=readme&utm_campaign=erdi_lrf_driver&utm_content=beam-divergence-field-of-view) (checked 2026-11-06); the datasheet
 upper bound is used (`< 6 mrad` becomes `0.006`).
 
 | Model | `field_of_view` (rad) |
@@ -96,7 +96,7 @@ that runs against a fake serial port, so no hardware is needed.
 * Worked examples and wiring notes: [ErdiTech/erdi-lrf-ros2-examples](https://github.com/ErdiTech/erdi-lrf-ros2-examples)
 * Python driver and protocol documentation: [ErdiTech/erdi-lrf-drivers](https://github.com/ErdiTech/erdi-lrf-drivers)
 * Check what a module sends before starting the node: [UART frame decoder](https://erditech.github.io/lrf-uart-protocol-decoder/) (browser, or `pip install lrf-uart-decoder`)
-* Model table, datasheets and contact: [erdilrf.com](https://erdilrf.com)
+* Model table, datasheets and contact: [erdilrf.com](https://erdilrf.com?utm_source=github&utm_medium=readme&utm_campaign=erdi_lrf_driver&utm_content=see-also)
 
 ## Renamed from `erdi_lrf_ros2`
 
