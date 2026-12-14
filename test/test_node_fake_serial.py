@@ -185,3 +185,35 @@ def test_family_b_lrf10vb_publishes_millimetres_as_metres():
     assert msg.range == pytest.approx(4.354)
     assert msg.min_range == pytest.approx(0.05)
     assert msg.max_range == pytest.approx(9.0)
+
+
+def test_continuous_mode_respects_status_byte():
+    """
+    A continuous frame with STA=0 must publish NaN, not the raw distance.
+
+    Requested in Exokern/awesome-ros2-robot-drivers#5: the family-A status check
+    originally sat inside the single-shot branch only, so continuous readings
+    bypassed it and a failed measurement was published as a valid range.
+    """
+    node, _ = make_node(raw=5000, status=0x00, extra=[
+        Parameter('continuous', value=True),
+        Parameter('acknowledge_protocol_hold', value=True)])
+    try:
+        msg = collect(node)[0]
+    finally:
+        node.destroy_node()
+    assert math.isnan(msg.range)
+
+
+def test_stream_ending_stops_the_timer_instead_of_raising():
+    """When the byte stream ends, the node must stop cleanly, not raise StopIteration."""
+    node, _ = make_node(raw=5000, extra=[
+        Parameter('continuous', value=True),
+        Parameter('acknowledge_protocol_hold', value=True)])
+    try:
+        collect(node, count=1)
+        node._stop_stream('test: stream ended')
+        # A tick after termination must be a no-op rather than an exception.
+        node._tick()
+    finally:
+        node.destroy_node()
