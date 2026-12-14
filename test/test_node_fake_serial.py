@@ -188,7 +188,8 @@ def test_family_b_lrf10vb_publishes_millimetres_as_metres():
 
 
 def test_continuous_mode_respects_status_byte():
-    """A continuous frame with STA=0 must publish NaN, not the raw distance.
+    """
+    A continuous frame with STA=0 must publish NaN, not the raw distance.
 
     Requested in Exokern/awesome-ros2-robot-drivers#5: the family-A status check
     originally sat inside the single-shot branch only, so continuous readings
