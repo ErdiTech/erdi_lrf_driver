@@ -94,8 +94,9 @@ that runs against a fake serial port, so no hardware is needed.
 ## See also
 
 * Worked examples and wiring notes: [ErdiTech/erdi-lrf-ros2-examples](https://github.com/ErdiTech/erdi-lrf-ros2-examples)
+* Mature product UART voltage, SW-SHOT polarity, inrush & I2C provenance handbook: [erditech.com/engineering-faq](https://erditech.com/engineering-faq/) ([中文手册](https://erditech.com/zh/engineering-faq/))
 * Python driver and protocol documentation: [ErdiTech/erdi-lrf-drivers](https://github.com/ErdiTech/erdi-lrf-drivers)
-* Check what a module sends before starting the node: [UART frame decoder](https://erditech.github.io/lrf-uart-protocol-decoder/) (browser, or `pip install lrf-uart-decoder`)
+* Check what a module sends before starting the node: [UART frame decoder](https://erditech.com/lrf-uart-protocol-decoder/) (browser, or `pip install lrf-uart-decoder`)
 * Model table, datasheets and contact: [erdilrf.com](https://erdilrf.com?utm_source=github&utm_medium=readme&utm_campaign=erdi_lrf_driver&utm_content=see-also)
 
 ## Renamed from `erdi_lrf_ros2`
