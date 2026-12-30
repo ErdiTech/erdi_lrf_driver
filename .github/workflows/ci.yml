@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        distro: [jazzy, humble]
+        distro: [rolling, jazzy, humble]
     container: ros:${{ matrix.distro }}
     steps:
       # actions/checkout v4.2.2 (2024-10)
@@ -33,7 +33,9 @@ jobs:
         run: |
           source /opt/ros/${{ matrix.distro }}/setup.bash
           cd ws && colcon test --packages-select erdi_lrf_driver --event-handlers console_direct+
-          colcon test-result --verbose
+          out="$(colcon test-result --verbose)"
+          printf '%s\n' "$out"
+          printf '%s\n' "$out" | grep -Eq 'Summary: [1-9][0-9]* tests?, 0 errors, 0 failures'
       - name: Vendored codec matches the erdi-lrf PyPI release
         shell: bash
         run: |
@@ -42,5 +44,5 @@ jobs:
           source /opt/ros/${{ matrix.distro }}/setup.bash
           source ws/install/setup.bash
           export PYTHONPATH=/tmp/erdi-lrf:$PYTHONPATH
-          python3 -m pytest ws/src/erdi_lrf_driver/test/test_vendored_codec.py -q -p no:cacheprovider
+          python3 -m pytest ws/src/erdi_lrf_driver/test/test_fov_table.py ws/src/erdi_lrf_driver/test/test_node_fake_serial.py ws/src/erdi_lrf_driver/test/test_vendored_codec.py -q -p no:cacheprovider
           python3 ws/src/erdi_lrf_driver/tools/sync_codec.py --check /tmp/erdi-lrf/erdi_lrf

@@ -23,7 +23,11 @@ setup(
     maintainer_email='tommy@erdimail.com',
     description='ROS 2 driver for ERDI UART laser rangefinder modules.',
     license='MIT',
-    tests_require=['pytest'],
+    extras_require={
+        'test': [
+            'pytest',
+        ],
+    },
     entry_points={
         'console_scripts': [
             'erdi_lrf_node = erdi_lrf_driver.erdi_lrf_node:main',
