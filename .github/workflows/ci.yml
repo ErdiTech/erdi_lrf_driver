@@ -19,6 +19,7 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
+          apt-get upgrade -y
           apt-get install -y python3-colcon-common-extensions python3-pytest python3-serial \
             ros-${{ matrix.distro }}-ament-copyright ros-${{ matrix.distro }}-ament-flake8 \
             ros-${{ matrix.distro }}-ament-pep257 ros-${{ matrix.distro }}-launch-ros \
@@ -40,7 +41,7 @@ jobs:
         shell: bash
         run: |
           apt-get install -y python3-pip
-          pip3 install -q --target /tmp/erdi-lrf erdi-lrf==0.1.8
+          pip3 install -q --break-system-packages --target /tmp/erdi-lrf erdi-lrf==0.1.8 || pip3 install -q --target /tmp/erdi-lrf erdi-lrf==0.1.8
           source /opt/ros/${{ matrix.distro }}/setup.bash
           source ws/install/setup.bash
           export PYTHONPATH=/tmp/erdi-lrf:$PYTHONPATH
