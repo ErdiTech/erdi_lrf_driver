@@ -36,6 +36,8 @@ class ErdiLrfNode(Node):
 
     def __init__(self, serial_factory=None, parameter_overrides=None):
         """Create the node; ``serial_factory`` lets tests inject a fake port."""
+        self._lrf = None
+        self._stream = None
         super().__init__(
             'erdi_lrf_node', parameter_overrides=parameter_overrides)
         ro = ParameterDescriptor(read_only=True)
@@ -165,7 +167,8 @@ class ErdiLrfNode(Node):
 
     def _close_and_destroy(self):
         try:
-            self._lrf.close()
+            if self._lrf is not None:
+                self._lrf.close()
         finally:
             super().destroy_node()
 
